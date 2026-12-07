@@ -7,14 +7,16 @@ import { seg, italicSeg, toSentenceCase, formatDOI } from './citation-helpers.js
  *   "Author, A. (Year). Title. ...rest"
  * When there is no author, the title takes the author's position instead:
  *   "Title. (Year). ...rest"
- * (That no-author branch is a simplified rendering — a documented limitation.)
  */
+
+
 function buildEntry(reference, yearText, titleSegFactory, restSegments) {
   const authorsText = formatAuthorsAPA(reference.authors);
   const titleSeg = titleSegFactory();
 
   // Individual authors already end in a period from their initials (e.g. "Martin, R.");
-  // organization authors (e.g. "Mozilla") don't, and APA still requires one before the year.
+  
+
   const authorPart = authorsText && !authorsText.endsWith('.') ? `${authorsText}.` : authorsText;
 
   const lead = authorPart
