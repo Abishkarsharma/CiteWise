@@ -1,3 +1,8 @@
+// Drives the Add Reference page (add-reference.html), which is also reused
+// for editing an existing reference (add-reference.html?id=...). Handles:
+// Step 1 (pick a source type), Step 2 (fill in title/authors/type-specific
+// fields), Step 3 (live APA 7 citation preview), and Save/Reset/Cancel.
+
 import { storage } from '../core/storage.js';
 import { TYPE_FIELDS, TITLE_LABELS } from '../core/utils.js';
 import { showToast } from '../components/toast.js';
@@ -7,15 +12,20 @@ import { setFieldError, clearAllErrors, clearFieldError } from '../validation/fo
 import { validateReferenceData } from '../validation/reference-validation.js';
 import { generateCitation } from '../citation/citation-engine.js';
 
+// This module's in-memory form state. `editingId` is null when adding a new
+// reference, or the reference's id when loadForEdit() has pre-filled the form.
 let activeType = null;
 let authorRows = [{ firstName: '', middleName: '', lastName: '' }];
 let isOrgAuthor = false;
 let editingId = null;
 
+// Re-draws the type-selector cards (highlighting whichever type is active).
 function renderTypeSelector() {
   renderTypeGrid(document.getElementById('type-selector'), activeType, selectType);
 }
 
+// Re-draws the author rows, wiring each row's inputs back into `authorRows`
+// and re-running the live preview whenever an author field changes.
 function renderAuthors() {
   renderAuthorRows(document.getElementById('author-rows'), authorRows, {
     onFieldChange: (idx, field, value) => { authorRows[idx][field] = value; updatePreview(); },
@@ -23,6 +33,9 @@ function renderAuthors() {
   });
 }
 
+// Called when the user clicks a type card (or loadForEdit() picks one for
+// them). Reveals Steps 2/3, updates the "Title" field's label for this type
+// (e.g. "Book Title"), renders that type's extra fields, and refreshes the preview.
 function selectType(type, existingData = {}) {
   activeType = type;
   renderTypeSelector();
@@ -34,6 +47,11 @@ function selectType(type, existingData = {}) {
   updatePreview();
 }
 
+// Regenerates the "3. Citation Preview" box from whatever is currently typed
+// into the form - runs on every keystroke/change so the preview is always
+// live. Builds a temporary reference object from the form (without saving
+// it) and runs it through the same citation engine used everywhere else, so
+// the preview exactly matches what will be saved.
 function updatePreview() {
   const previewEl = document.getElementById('citation-preview');
   if (!activeType) {
@@ -50,12 +68,18 @@ function updatePreview() {
   previewEl.innerHTML = html || '<span class="text-helper">Fill in the fields above to see a preview.</span>';
 }
 
+// Shows/hides the individual author rows vs. the single organization-name
+// field, depending on the "organizational author" checkbox.
 function toggleOrgAuthorUI() {
   document.getElementById('author-rows').classList.toggle('hidden', isOrgAuthor);
   document.getElementById('add-author-btn').classList.toggle('hidden', isOrgAuthor);
   document.getElementById('org-author-row').classList.toggle('hidden', !isOrgAuthor);
 }
 
+// Reads every form field into a plain reference object, ready to be
+// validated and/or saved. Builds the `authors` array either from the
+// organization-name field or from the repeatable author rows (blank rows
+// are dropped, since an all-empty row means "no author entered here").
 function collectFormData() {
   const data = { title: document.getElementById('field-title').value.trim() };
 
@@ -77,6 +101,9 @@ function collectFormData() {
   return data;
 }
 
+// Displays the validation errors returned by validateReferenceData() next to
+// their matching fields, then scrolls to the first one so the user notices
+// it even if it's off-screen.
 function showErrors(errors) {
   const form = document.getElementById('reference-form');
   clearAllErrors(form);
@@ -96,6 +123,9 @@ function showErrors(errors) {
   if (firstEl) firstEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
+// Form submit handler: validates the collected data (including the
+// duplicate-reference check), and if valid either updates the existing
+// reference (edit mode) or adds a new one, then redirects to My References.
 function handleSubmit(event) {
   event.preventDefault();
 
@@ -128,6 +158,8 @@ function handleSubmit(event) {
   setTimeout(() => { window.location.href = 'references.html'; }, 500);
 }
 
+// Clears the whole form back to its initial, empty state (used after the
+// user confirms "Reset form?").
 function resetFormState() {
   activeType = null;
   authorRows = [{ firstName: '', middleName: '', lastName: '' }];
@@ -149,6 +181,7 @@ function resetFormState() {
   clearAllErrors(document.getElementById('reference-form'));
 }
 
+// Shows the "Reset form?" confirmation modal before actually clearing anything.
 function handleReset() {
   openModal({
     title: 'Reset form?',
@@ -165,6 +198,10 @@ function handleReset() {
   });
 }
 
+// Loads an existing reference into the form for editing (triggered by
+// add-reference.html?id=...). Pre-selects its type, fills in every field
+// including the author rows or organization name, and relabels the page as
+// "Edit Reference" with an "Update Reference" button instead of "Save Reference".
 function loadForEdit(id) {
   const ref = storage.getReferenceById(id);
   if (!ref) {
@@ -200,6 +237,9 @@ function loadForEdit(id) {
   updatePreview();
 }
 
+// Entry point for this page: sets up the type grid, author rows, and every
+// event listener, then checks the URL for ?id=... to decide whether this is
+// a fresh "Add Reference" or an "Edit Reference" session.
 export function initReferenceForm() {
   const form = document.getElementById('reference-form');
   if (!form) return;
@@ -220,10 +260,13 @@ export function initReferenceForm() {
     updatePreview();
   });
 
+  // Clears a field's error as soon as the user edits it, and keeps the
+  // citation preview live on every keystroke.
   form.addEventListener('input', e => {
     if (e.target.matches('input, select')) clearFieldError(e.target);
     updatePreview();
   });
+  // <select> elements (like Thesis Type) fire 'change' instead of 'input'.
   form.addEventListener('change', e => {
     if (e.target.matches('select')) updatePreview();
   });

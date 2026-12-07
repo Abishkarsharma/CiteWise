@@ -1,3 +1,5 @@
+// Formats one author as "Lastname, F. M." (APA uses initials, not full first
+// names). An organization author is returned as-is, with no inversion.
 function formatSingleAuthor(author) {
   if (author.organization) return author.organization;
 

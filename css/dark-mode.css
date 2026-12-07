@@ -1,0 +1,32 @@
+:root[data-theme="dark"] {
+  --color-light-blue: #1E293B;
+
+  --color-bg-main: #0B1220;
+  --color-bg-secondary: #111827;
+  --color-bg-sidebar: #111827;
+  --color-bg-card: #111827;
+
+  --color-text-primary: #F1F5F9;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #64748B;
+
+  --color-success-bg: #052e1c;
+  --color-warning-bg: #3f2a06;
+  --color-danger-bg: #3a0d0d;
+  --color-info-bg: #072a3d;
+
+  --border-main: #1F2937;
+  --border-light: #1A2332;
+  --border-input: #334155;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="dark"] .modal-overlay {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="dark"] .btn-secondary {
+  background: var(--color-bg-secondary);
+}

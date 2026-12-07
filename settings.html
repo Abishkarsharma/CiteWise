@@ -11,23 +11,92 @@
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/settings.css">
 <link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/dark-mode.css">
 </head>
 <body data-page="settings">
   <div class="app-shell">
     <div id="sidebar-root"></div>
     <div class="main-wrapper">
       <div id="header-root"></div>
-      <main class="main-content">
+      <main class="main-content stack">
+
         <div class="card">
-          <h2 class="card-heading">Settings coming in Phase 6</h2>
-          <p class="text-body" style="margin-top:8px;">
-            This page will offer theme switching, default citation style, data export/import, and a way to clear all stored data.
-          </p>
+          <h3 class="card-heading" style="margin-bottom:8px;">Appearance</h3>
+          <div class="settings-row">
+            <div class="settings-row-label">
+              <strong>Theme</strong>
+              <span class="text-helper">Switches instantly and is remembered on this browser.</span>
+            </div>
+            <select id="theme-select">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
         </div>
+
+        <div class="card">
+          <h3 class="card-heading" style="margin-bottom:8px;">Defaults</h3>
+          <div class="settings-row">
+            <div class="settings-row-label">
+              <strong>Default citation style</strong>
+              <span class="text-helper">Only APA 7th Edition is currently supported.</span>
+            </div>
+            <select id="citation-style-select">
+              <option value="apa7">APA 7th Edition</option>
+              <option value="mla9" disabled>MLA 9th Edition (coming soon)</option>
+              <option value="harvard" disabled>Harvard Referencing (coming soon)</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-label">
+              <strong>Default bibliography export format</strong>
+              <span class="text-helper">Only plain text (.txt) export is currently available.</span>
+            </div>
+            <select id="export-format-select">
+              <option value="txt">Plain Text (.txt)</option>
+              <option value="pdf" disabled>PDF (coming soon)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-heading" style="margin-bottom:8px;">Your Data</h3>
+          <p class="text-helper" style="margin-bottom:16px;" id="storage-info"></p>
+          <p class="text-helper" style="margin-bottom:16px;">
+            All references are stored only in this browser's LocalStorage — nothing is uploaded or synced to any server.
+          </p>
+          <div class="row" style="gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="export-references-btn">Export All References</button>
+            <button type="button" class="btn btn-secondary" id="import-references-btn">Import References</button>
+          </div>
+        </div>
+
+        <div class="card danger-zone">
+          <h3 class="card-heading" style="margin-bottom:8px; color:var(--color-danger);">Danger Zone</h3>
+          <p class="text-helper" style="margin-bottom:16px;">
+            This permanently deletes every reference in your library. Export a backup first if you might need it later.
+          </p>
+          <button type="button" class="btn btn-danger" id="clear-data-btn">Clear All Application Data</button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-heading" style="margin-bottom:8px;">Application Information</h3>
+          <ul class="text-body" style="padding-left:18px; line-height:1.9;">
+            <li>CiteWise v1.0</li>
+            <li>HTML5, CSS3, Vanilla JavaScript (ES6+)</li>
+            <li>Data storage: Browser LocalStorage</li>
+            <li>Citation style supported: APA 7th Edition</li>
+          </ul>
+          <a href="about.html" class="btn btn-secondary btn-sm" style="margin-top:8px;">Learn more on the About page</a>
+        </div>
+
       </main>
     </div>
   </div>
   <script type="module" src="js/core/app.js"></script>
+  <script type="module" src="js/modules/settings.js"></script>
 </body>
 </html>

@@ -11,23 +11,54 @@
 <link rel="stylesheet" href="css/layout.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/bibliography.css">
 <link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/dark-mode.css">
 </head>
 <body data-page="bibliography">
   <div class="app-shell">
     <div id="sidebar-root"></div>
     <div class="main-wrapper">
       <div id="header-root"></div>
-      <main class="main-content">
+      <main class="main-content stack">
+
         <div class="card">
-          <h2 class="card-heading">Bibliography generator coming in Phase 5</h2>
-          <p class="text-body" style="margin-top:8px;">
-            This page will let you select references and generate an alphabetized, properly formatted bibliography you can copy or export.
-          </p>
+          <div class="row-between" style="margin-bottom:16px; flex-wrap:wrap; gap:12px;">
+            <h3 class="card-heading">1. Select References</h3>
+            <select id="bib-filter-type" style="max-width:220px;"></select>
+          </div>
+
+          <label class="checklist-row checklist-header">
+            <input type="checkbox" id="select-all-checkbox">
+            <span class="checklist-info"><strong>Select All</strong></span>
+            <span class="text-helper" id="selection-count">0 selected</span>
+          </label>
+
+          <div id="reference-checklist"></div>
+
+          <div class="row" style="justify-content:flex-end; margin-top:16px;">
+            <button type="button" class="btn btn-primary" id="generate-bibliography-btn">Generate Bibliography</button>
+          </div>
         </div>
+
+        <div class="card">
+          <h3 class="card-heading" style="margin-bottom:4px;">2. Bibliography</h3>
+          <p class="text-helper" style="margin-bottom:16px;">Sorted alphabetically by author, APA 7th Edition.</p>
+          <div id="bibliography-output">
+            <p class="text-helper">Select references above and click "Generate Bibliography" to see the result here.</p>
+          </div>
+
+          <div class="row hidden" id="bibliography-actions" style="justify-content:flex-end; gap:12px; margin-top:16px;">
+            <button type="button" class="btn btn-secondary" id="copy-bibliography-btn">Copy Bibliography</button>
+            <button type="button" class="btn btn-secondary" id="download-bibliography-btn">Download as TXT</button>
+          </div>
+        </div>
+
       </main>
     </div>
   </div>
   <script type="module" src="js/core/app.js"></script>
+  <script type="module" src="js/modules/bibliography.js"></script>
 </body>
 </html>

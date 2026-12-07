@@ -1,6 +1,13 @@
+// Shared UI-building blocks for entering a reference's source details.
+// Both Add Reference (reference-form.js) and Citation Generator
+// (citation-generator.js) use these same functions, so the type-selector
+// grid, the dynamic per-type fields, and the author-rows list only need to
+// be built and fixed in one place.
+
 import { SOURCE_TYPES, TYPE_FIELDS, escapeHTML } from '../core/utils.js';
 import { ICONS } from './sidebar.js';
 
+// One icon per reference type, shown on its type-selector card.
 export const TYPE_ICONS = {
   book: ICONS.references,
   journal: ICONS.citation,
@@ -12,10 +19,15 @@ export const TYPE_ICONS = {
   thesis: '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>'
 };
 
+// Like escapeHTML, but also escapes double quotes so the result is safe to
+// place inside an HTML attribute (e.g. value="...") without breaking out of it.
 function escapeAttr(value) {
   return escapeHTML(value).replace(/"/g, '&quot;');
 }
 
+// Renders the "1. Select Reference Type" grid of clickable cards into
+// `container`, highlighting `activeType`. Calls `onSelect(type)` when the
+// user clicks a card.
 export function renderTypeGrid(container, activeType, onSelect) {
   container.innerHTML = SOURCE_TYPES.map(t => `
     <button type="button" class="type-card${t.value === activeType ? ' active' : ''}" data-type="${t.value}">
@@ -29,6 +41,10 @@ export function renderTypeGrid(container, activeType, onSelect) {
   });
 }
 
+// Builds the HTML for one dynamic field, based on its definition in
+// TYPE_FIELDS (utils.js): a <select> for "select" fields, otherwise a text
+// input with the right HTML input `type` (number/url/date/text).
+// `value` pre-fills it when editing an existing reference.
 function renderFieldHTML(field, value = '') {
   const label = field.optionalLabel ? `${field.label} (optional)` : field.label;
 
@@ -51,11 +67,20 @@ function renderFieldHTML(field, value = '') {
     </div>`;
 }
 
+// Renders the "Source Details" fields for the given reference `type` into
+// `container`, using TYPE_FIELDS to decide which fields to show. This is
+// what makes the form change (e.g. "Journal Name" vs "Publisher") when the
+// user picks a different type.
 export function renderDynamicFields(container, type, existingData = {}) {
   const fields = TYPE_FIELDS[type] || [];
   container.innerHTML = fields.map(f => renderFieldHTML(f, existingData[f.key])).join('');
 }
 
+// Renders the repeatable "Author(s)" rows (First/Middle/Last Name + remove
+// button) into `container`. The caller owns the actual `authorRows` array;
+// this function only renders it and wires events back through the callbacks:
+// - onFieldChange(index, field, value): fires on every keystroke in a row
+// - onRemove(index): fires when that row's remove button is clicked
 export function renderAuthorRows(container, authorRows, { onFieldChange, onRemove }) {
   container.innerHTML = authorRows.map((row, idx) => `
     <div class="author-row" data-index="${idx}">

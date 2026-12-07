@@ -1,3 +1,8 @@
+// Drives the Dashboard page (index.html): the welcome date, the 4 stat
+// cards, the Recent References table, the Reference Activity summary, and
+// the Import References quick action. Everything here is computed live from
+// storage.getAllReferences() - nothing is hardcoded or faked.
+
 import { storage } from '../core/storage.js';
 import { formatDisplayDate, formatToday, getTypeLabel, formatAuthorsShort, escapeHTML } from '../core/utils.js';
 import { renderEmptyState } from '../components/empty-state.js';
@@ -5,6 +10,7 @@ import { showToast } from '../components/toast.js';
 import { openModal, closeModal } from '../components/modal.js';
 import { ICONS } from '../components/sidebar.js';
 
+// Counts references by type for the 4 stat cards (Total/Books/Journals/Websites).
 function computeStats(references) {
   return {
     total: references.length,
@@ -14,6 +20,7 @@ function computeStats(references) {
   };
 }
 
+// Writes the computed stats into the 4 stat-card elements.
 function renderStats(stats) {
   document.getElementById('stat-total').textContent = stats.total;
   document.getElementById('stat-books').textContent = stats.books;
@@ -21,6 +28,8 @@ function renderStats(stats) {
   document.getElementById('stat-websites').textContent = stats.websites;
 }
 
+// Shows the 5 most recently added references as a table, or an empty state
+// if there are none yet. Each row has a "View" button that opens the details modal.
 function renderRecent(references) {
   const container = document.getElementById('recent-references');
 
@@ -66,12 +75,14 @@ function renderRecent(references) {
   });
 }
 
+// Opens a read-only modal showing one reference's details (type, authors,
+// year, URL, date added). Used by the "View" button on Recent References.
 function viewReference(id) {
   const ref = storage.getReferenceById(id);
   if (!ref) return;
 
   const authorsList = (ref.authors || [])
-    .map(a => `${a.firstName || ''} ${a.middleName || ''} ${a.lastName || ''}`.replace(/\s+/g, ' ').trim())
+    .map(a => a.organization || `${a.firstName || ''} ${a.middleName || ''} ${a.lastName || ''}`.replace(/\s+/g, ' ').trim())
     .filter(Boolean)
     .join('; ') || 'Unknown';
 
@@ -90,6 +101,9 @@ function viewReference(id) {
   });
 }
 
+// Builds the "Reference Activity" card: how many references were added in
+// the last 7 days, the most common source type, and when the last one was
+// added. All real numbers computed from the stored data - no fake analytics.
 function renderActivity(references) {
   const container = document.getElementById('reference-activity');
 
@@ -116,6 +130,9 @@ function renderActivity(references) {
   `;
 }
 
+// Opens the "Import References" modal (Dashboard's Quick Actions button).
+// Validates the chosen file is a real, reasonably-sized .json file before
+// handing it to storage.importReferences(), then refreshes the Dashboard.
 function handleImportClick() {
   openModal({
     title: 'Import References',
@@ -164,6 +181,8 @@ function handleImportClick() {
   });
 }
 
+// Re-reads storage and re-renders every section of the Dashboard. Called on
+// first load and again after an import, so the numbers stay in sync.
 function refreshDashboard() {
   const references = storage.getAllReferences();
   renderStats(computeStats(references));
@@ -171,6 +190,8 @@ function refreshDashboard() {
   renderActivity(references);
 }
 
+// Entry point for this page, run once the DOM is ready (see the
+// DOMContentLoaded listener at the bottom of this file).
 export function initDashboard() {
   const dateEl = document.getElementById('welcome-date');
   if (dateEl) dateEl.textContent = formatToday();

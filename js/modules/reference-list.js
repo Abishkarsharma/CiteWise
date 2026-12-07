@@ -1,3 +1,7 @@
+// Drives the My References page (references.html): search, filter, sort,
+// pagination, and the View/Copy Citation/Edit/Delete actions on each saved
+// reference.
+
 import { storage } from '../core/storage.js';
 import { SOURCE_TYPES, getTypeLabel, formatAuthorsShort, formatDisplayDate, escapeHTML, debounce } from '../core/utils.js';
 import { renderEmptyState } from '../components/empty-state.js';
@@ -6,6 +10,21 @@ import { openModal, closeModal } from '../components/modal.js';
 import { ICONS } from '../components/sidebar.js';
 import { generateCitation } from '../citation/citation-engine.js';
 
+// The current search/filter/sort/pagination settings. Kept in one object so
+// getFilteredSorted() and renderPagination() can read/update it together.
+const state = {
+  search: '',
+  type: '',
+  year: '',
+  sort: 'newest',
+  page: 1,
+  pageSize: 10
+};
+
+// Generates the APA citation for one reference and copies it to the
+// clipboard. If the browser denies clipboard access (as happens in some
+// sandboxed/automated contexts), falls back to a toast telling the user to
+// select the text manually instead of failing silently.
 async function copyCitation(id) {
   const ref = storage.getReferenceById(id);
   if (!ref) return;
@@ -21,15 +40,9 @@ async function copyCitation(id) {
   }
 }
 
-const state = {
-  search: '',
-  type: '',
-  year: '',
-  sort: 'newest',
-  page: 1,
-  pageSize: 10
-};
-
+// Applies the current search term, type filter, and year filter to the full
+// reference list, then sorts the result according to `state.sort`. This is
+// the single source of truth both the table and the pagination controls read from.
 function getFilteredSorted() {
   let refs = storage.getAllReferences();
 
@@ -62,12 +75,16 @@ function getFilteredSorted() {
   return refs;
 }
 
+// Fills the "Type" filter dropdown with all 8 reference types plus "All Types".
 function renderTypeFilterOptions() {
   const select = document.getElementById('filter-type');
   select.innerHTML = `<option value="">All Types</option>` +
     SOURCE_TYPES.map(t => `<option value="${t.value}">${t.label}</option>`).join('');
 }
 
+// Renders the "Showing X-Y of Z", page-size selector, and Previous/Next
+// controls below the table, and wires their click/change handlers to update
+// `state` and re-render.
 function renderPagination(total) {
   const container = document.getElementById('pagination');
   const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
@@ -110,6 +127,11 @@ function renderPagination(total) {
   });
 }
 
+// Renders the main table: filters+sorts the full list, paginates it down to
+// the current page, and builds one row per reference with its View/Copy
+// Citation/Edit/Delete buttons. Shows one of two different empty states -
+// "no references yet at all" vs. "no results match your filters" - so the
+// user understands which situation they're in.
 function renderTable() {
   const container = document.getElementById('references-table');
   const all = storage.getAllReferences();
@@ -185,6 +207,9 @@ function renderTable() {
   renderPagination(filtered.length);
 }
 
+// Opens a read-only modal with the reference's full details plus its
+// generated APA citation, with its own Copy Citation and Edit Reference
+// shortcuts in the footer.
 function viewReference(id) {
   const ref = storage.getReferenceById(id);
   if (!ref) return;
@@ -220,6 +245,8 @@ function viewReference(id) {
   document.getElementById('modal-copy-citation-btn').addEventListener('click', () => copyCitation(ref.id));
 }
 
+// Shows a "Delete reference?" confirmation naming the specific reference,
+// and only actually deletes it (then re-renders the table) if the user confirms.
 function confirmDelete(id) {
   const ref = storage.getReferenceById(id);
   if (!ref) return;
@@ -241,10 +268,15 @@ function confirmDelete(id) {
   });
 }
 
+// Thin wrapper kept so every "something changed, redraw the page" call site
+// reads the same regardless of what actually needs re-rendering.
 function render() {
   renderTable();
 }
 
+// Entry point for this page: builds the type-filter dropdown, wires up
+// search/filter/sort inputs (search and year are debounced so typing doesn't
+// re-filter on every single keystroke), then renders the initial table.
 export function initReferenceList() {
   renderTypeFilterOptions();
 

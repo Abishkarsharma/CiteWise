@@ -1,5 +1,9 @@
+// Renders the sticky top bar shown on every page: the mobile hamburger
+// button, the current page's title, and a quick-access "Add Reference" link.
+
 import { ICONS } from './sidebar.js';
 
+// Human-readable title per page key, shown as the <h1> in the top bar.
 const PAGE_TITLES = {
   dashboard: 'Dashboard',
   'add-reference': 'Add Reference',
@@ -10,6 +14,9 @@ const PAGE_TITLES = {
   about: 'About'
 };
 
+// Builds the top bar's HTML string for the given page key. app.js calls this
+// once per page load and injects the result into #header-root.
+// (The hamburger button only becomes visible on mobile widths - see css/responsive.css.)
 export function renderHeader(activePage) {
   const title = PAGE_TITLES[activePage] || 'CiteWise';
   return `
