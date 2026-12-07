@@ -4,7 +4,9 @@
 
 CiteWise is a web-based application that helps students and researchers organize academic references and generate properly formatted citations. It supports eight source types and automatically generates APA 7th Edition citations and bibliographies — entirely in the browser, with no backend, account, or internet connection required after the page loads.
 
+
 ## Main objectives
+
 
 1. Simplify academic reference management
 2. Reduce manual citation formatting work
