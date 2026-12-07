@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · CiteWise</title>
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/typography.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="dashboard">
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="main-wrapper">
+      <div id="header-root"></div>
+      <main class="main-content stack">
+
+        <div class="card row-between welcome-card">
+          <div>
+            <h2 class="card-heading">Welcome to CiteWise</h2>
+            <p class="text-body" style="margin-top:4px;">Manage your academic references in one place.</p>
+            <p class="text-helper" id="welcome-date" style="margin-top:6px;"></p>
+          </div>
+          <a href="add-reference.html" class="btn btn-primary">Add Reference</a>
+        </div>
+
+        <div class="grid grid-4">
+          <div class="card stat-card">
+            <p class="text-helper">TOTAL REFERENCES</p>
+            <p class="stat-value" id="stat-total">0</p>
+          </div>
+          <div class="card stat-card">
+            <p class="text-helper">BOOKS</p>
+            <p class="stat-value" id="stat-books">0</p>
+          </div>
+          <div class="card stat-card">
+            <p class="text-helper">JOURNAL ARTICLES</p>
+            <p class="stat-value" id="stat-journals">0</p>
+          </div>
+          <div class="card stat-card">
+            <p class="text-helper">WEBSITES</p>
+            <p class="stat-value" id="stat-websites">0</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-heading" style="margin-bottom:16px;">Quick Actions</h3>
+          <div class="grid grid-4">
+            <a href="add-reference.html" class="btn btn-secondary">Add New Reference</a>
+            <a href="bibliography.html" class="btn btn-secondary">Generate Bibliography</a>
+            <a href="references.html" class="btn btn-secondary">View All References</a>
+            <button class="btn btn-secondary" id="quick-import-btn" type="button">Import References</button>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3 class="card-heading" style="margin-bottom:12px;">Recent References</h3>
+            <div id="recent-references"></div>
+          </div>
+          <div class="card">
+            <h3 class="card-heading" style="margin-bottom:12px;">Reference Activity</h3>
+            <div id="reference-activity"></div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script type="module" src="js/core/app.js"></script>
+  <script type="module" src="js/modules/dashboard.js"></script>
+</body>
+</html>

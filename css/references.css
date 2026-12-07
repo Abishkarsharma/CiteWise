@@ -1,0 +1,16 @@
+.filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.filters-row #search-input {
+  flex: 2;
+  min-width: 220px;
+}
+
+.filters-row select,
+.filters-row input[type="number"] {
+  flex: 1;
+  min-width: 140px;
+}

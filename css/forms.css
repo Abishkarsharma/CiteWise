@@ -1,0 +1,134 @@
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+.form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.form-field .text-helper {
+  margin-top: -2px;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="url"],
+input[type="date"],
+input[type="search"],
+select,
+textarea {
+  height: 42px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-size: 14px;
+  width: 100%;
+}
+
+textarea {
+  height: auto;
+  padding: var(--space-3) var(--space-4);
+  resize: vertical;
+  min-height: 80px;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-primary-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+input.input-error, select.input-error {
+  border-color: var(--color-danger);
+}
+
+.field-error {
+  color: var(--color-danger);
+  font-size: 12px;
+  margin-top: var(--space-1);
+}
+
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.type-card {
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  background: var(--color-bg-secondary);
+}
+
+.type-card:hover {
+  border-color: var(--color-primary-blue);
+}
+
+.type-card.active {
+  border-color: var(--color-primary-blue);
+  background: var(--color-light-blue);
+}
+
+.type-card .icon {
+  color: var(--color-primary-blue);
+}
+
+.type-card-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.checkbox-row input {
+  width: 16px;
+  height: 16px;
+}
+
+.author-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  gap: var(--space-3);
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.author-row input {
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.citation-preview {
+  background: var(--color-bg-main);
+  border: 1px solid var(--border-main);
+  border-radius: var(--radius-sm);
+  padding: var(--space-4);
+  font-size: 14px;
+  line-height: 1.7;
+  padding-left: calc(var(--space-4) + 24px);
+  text-indent: -24px;
+}
+

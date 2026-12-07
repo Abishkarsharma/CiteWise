@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About · CiteWise</title>
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/typography.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="about">
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="main-wrapper">
+      <div id="header-root"></div>
+      <main class="main-content stack">
+        <div class="card">
+          <h2 class="card-heading">What is CiteWise?</h2>
+          <p class="text-body" style="margin-top:8px;">
+            CiteWise is a web-based application that helps students and researchers organize academic
+            references and generate properly formatted citations. It currently supports APA 7th Edition,
+            with more styles planned for future versions.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-heading">Main objectives</h2>
+          <ul class="text-body" style="margin-top:8px; padding-left:18px; line-height:1.9;">
+            <li>Simplify academic reference management</li>
+            <li>Reduce manual citation formatting work</li>
+            <li>Help students generate correctly structured APA 7 citations</li>
+            <li>Organize academic references in one centralized location</li>
+            <li>Provide an easy way to create bibliographies</li>
+            <li>Improve students' academic writing workflow</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2 class="card-heading">Technology stack</h2>
+          <p class="text-body" style="margin-top:8px;">
+            HTML5, CSS3, and vanilla JavaScript (ES6+ modules). Data is stored locally in your browser using
+            LocalStorage — no backend, database, or account is involved.
+          </p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-heading">Limitations</h2>
+          <ul class="text-body" style="margin-top:8px; padding-left:18px; line-height:1.9;">
+            <li>Only APA 7th Edition is currently supported</li>
+            <li>Data is stored per-browser and is not synced across devices</li>
+            <li>Complex or unusual citation edge cases may not be fully covered</li>
+          </ul>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="js/core/app.js"></script>
+</body>
+</html>

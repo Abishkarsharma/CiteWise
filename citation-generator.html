@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citation Generator · CiteWise</title>
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/typography.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="citation-generator">
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="main-wrapper">
+      <div id="header-root"></div>
+      <main class="main-content">
+        <div class="card" style="margin-bottom:24px;">
+          <h3 class="card-heading" style="margin-bottom:8px;">Citation Style</h3>
+          <select id="citation-style-select" style="max-width:280px;">
+            <option value="apa7">APA 7th Edition</option>
+            <option value="mla9" disabled>MLA 9th Edition (coming soon)</option>
+            <option value="harvard" disabled>Harvard Referencing (coming soon)</option>
+          </select>
+        </div>
+
+        <div id="citation-form" class="stack">
+
+          <div class="card">
+            <h3 class="card-heading" style="margin-bottom:4px;">1. Select Source Type</h3>
+            <p class="text-helper" style="margin-bottom:16px;">Generate a one-off citation without necessarily saving it.</p>
+            <div id="type-selector" class="type-grid"></div>
+          </div>
+
+          <div class="card hidden" id="details-card">
+            <h3 class="card-heading" style="margin-bottom:16px;">2. Source Information</h3>
+
+            <div class="form-field">
+              <label id="title-label" for="field-title">Title</label>
+              <input id="field-title" name="title" type="text" placeholder="Enter the title">
+            </div>
+
+            <div class="form-field">
+              <label>Author(s)</label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="org-author-toggle">
+                This source has an organizational author (no individual person)
+              </label>
+
+              <div id="author-rows"></div>
+              <button type="button" class="btn btn-secondary btn-sm" id="add-author-btn" style="align-self:flex-start;">+ Add Author</button>
+
+              <div id="org-author-row" class="hidden" style="margin-top:12px;">
+                <input type="text" id="org-author-name" placeholder="Organization Name">
+              </div>
+            </div>
+
+            <h4 class="card-heading" style="margin:24px 0 12px; font-size:15px;">Source Details</h4>
+            <div id="dynamic-fields" class="grid grid-2"></div>
+          </div>
+
+          <div class="card hidden" id="preview-card">
+            <h3 class="card-heading" style="margin-bottom:12px;">3. Generated Citation</h3>
+            <div class="citation-preview" id="citation-preview"></div>
+            <div class="row" style="justify-content:flex-end; gap:12px; margin-top:16px;">
+              <button type="button" class="btn btn-secondary" id="copy-citation-btn">Copy Citation</button>
+              <button type="button" class="btn btn-primary" id="save-to-library-btn">Save to Library</button>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="js/core/app.js"></script>
+  <script type="module" src="js/modules/citation-generator.js"></script>
+</body>
+</html>

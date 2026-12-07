@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My References · CiteWise</title>
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/typography.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="css/forms.css">
+<link rel="stylesheet" href="css/references.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="references">
+  <div class="app-shell">
+    <div id="sidebar-root"></div>
+    <div class="main-wrapper">
+      <div id="header-root"></div>
+      <main class="main-content stack">
+
+        <div class="card">
+          <div class="filters-row">
+            <input type="search" id="search-input" placeholder="Search by title or author...">
+            <select id="filter-type"></select>
+            <input type="number" id="filter-year" placeholder="Year">
+            <select id="sort-select">
+              <option value="newest">Newest Added</option>
+              <option value="oldest">Oldest Added</option>
+              <option value="title-asc">Title A–Z</option>
+              <option value="title-desc">Title Z–A</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="references-table"></div>
+          <div id="pagination" class="row-between" style="margin-top:16px;"></div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+  <script type="module" src="js/core/app.js"></script>
+  <script type="module" src="js/modules/reference-list.js"></script>
+</body>
+</html>
