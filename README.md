@@ -117,6 +117,4 @@ The citation engine (`js/citation/`) builds each reference as a sequence of plai
 - PDF bibliography export
 - Cloud sync and user accounts
 
-## Screenshots
 
-See the application live by serving the folder as described above — Dashboard, Add Reference, My References, Citation Generator, Bibliography, and Settings (light and dark themes) are all fully functional.
